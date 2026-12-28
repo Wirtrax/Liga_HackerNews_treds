@@ -1,0 +1,58 @@
+@use 'sass:map';
+
+$light: (
+  'bg': #eef1f4, // фон страницы
+  'surface': #ffffff, // карточки, шапка, меню
+  'text': #14181d, // основной текст
+  'text-muted': #59626e, // даты, подписи, неактивные иконки
+  'border': #d8dde3, // рамки и разделители
+  'accent': #b34100, // логотип, ссылки, @упоминания, активная иконка
+  'on-accent': #ffffff, // текст на акцентном фоне
+  'accent-soft': #fbe9de, // активный пункт меню, фон аватара
+  'toast-bg': #14181d,
+  'toast-text': #ffffff,
+  'shadow': rgba(0, 0, 0, 0.4), // тень выпадающего списка
+);
+
+$dark: (
+  'bg': #101214,
+  'surface': #1b1e22,
+  'text': #e8eaed,
+  'text-muted': #9da6b0,
+  'border': #30353b,
+  'accent': #ff8d42,
+  'on-accent': #17100b,
+  'accent-soft': #3a2619,
+  'toast-bg': #e8eaed,
+  'toast-text': #1b1e22,
+  'shadow': rgba(0, 0, 0, 0.4),
+);
+
+@mixin theme($colors, $scheme) {
+  color-scheme: $scheme; // системные элементы: скроллбар, поля ввода
+
+  @each $name in map.keys($colors) {
+    --color-#{$name}: #{map.get($colors, $name)};
+  }
+}
+
+// По умолчанию светлая тема
+:root {
+  @include theme($light, light);
+}
+
+// «Как в системе»: атрибут data-theme не задан
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include theme($dark, dark);
+  }
+}
+
+// Ручной выбор пользователя
+:root[data-theme='light'] {
+  @include theme($light, light);
+}
+
+:root[data-theme='dark'] {
+  @include theme($dark, dark);
+}

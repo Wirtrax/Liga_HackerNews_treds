@@ -1,0 +1,48 @@
+@use '../../shared/styles' as *;
+
+:root {
+  // ===== ШРИФТЫ =====
+  --font-family-base: 'Gotham Pro', system-ui, sans-serif;
+  --font-family-accent: 'Helvetica Neue', system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600; // меню, переключатели
+  --font-weight-bold: 700; // заголовки, имена авторов
+
+  --font-size-sm: 13px; // даты, подписи
+  --font-size-base: 15px; // основной текст
+  --font-size-lg: 18px; // заголовок поста
+  --font-size-xl: 20px; // логотип на ПК
+  --font-size-2xl: 22px; // название в шапке телефона
+  --line-height-base: 1.4;
+
+  // ===== ОТСТУПЫ =====
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  // ===== СКРУГЛЕНИЯ =====
+  --radius-sm: 8px; // кнопки
+  --radius-md: 10px; // пункты меню, тостер
+  --radius-lg: 12px; // карточки
+  --radius-xl: 14px; // выпадающий список
+  --radius-round: 50%;
+
+  // ===== КОНТЕЙНЕР =====
+  --container-width: #{rem(1440)}; // Ширина контейнера
+  --container-padding-x: #{rem(30)}; // Отступы контейнера
+
+  // ===== ЭЛЕМЕНТЫ =====
+  --control-size: 44px; // минимальная зона нажатия
+  --icon-size-sm: 20px;
+  --icon-size-md: 22px;
+  --avatar-size-sm: 32px; // ответ на комментарий
+  --avatar-size-md: 36px; // пост, список авторов
+  --avatar-size-lg: 48px; // топ авторов
+  --avatar-size-xl: 72px; // профиль
+
+  // ===== АНИМАЦИИ =====
+  --transition-duration: 0.2s; // Длительность переходов
+}
