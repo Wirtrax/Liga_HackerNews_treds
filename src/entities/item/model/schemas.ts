@@ -1,17 +1,17 @@
 import { z } from "zod";
+import {
+  HtmlStringSchema,
+  ItemIdSchema,
+  UnixTimeSchema,
+  UserIdSchema,
+} from "../../../shared/api/hackerNews/primitives";
 
-export const ItemIdSchema = z.number();
-export const UserIdSchema = z.string();
-export const UnixTimeSchema = z.number();
-export const HtmlStringSchema = z.string();
-
-export const StoryListNameSchema = z.enum([
-  "topstories",
-  "newstories",
-  "beststories",
-  "askstories",
-  "showstories",
-  "jobstories",
+export const ItemTypeSchema = z.enum([
+  "story",
+  "comment",
+  "job",
+  "poll",
+  "pollopt",
 ]);
 
 export const BaseItemSchema = z.object({
@@ -70,32 +70,11 @@ export const HackerNewsItemSchema = z.discriminatedUnion("type", [
   PollOptionItemSchema,
 ]);
 
-export const ItemTypeSchema = z.enum([
-  "story",
-  "comment",
-  "job",
-  "poll",
-  "pollopt",
-]);
-
 export const UpdatesItemsAndProfilesSchema = z.object({
   profiles: z.array(UserIdSchema),
   items: z.array(ItemIdSchema),
 });
 
-export const UserSchema = z.object({
-  id: UserIdSchema,
-  created: UnixTimeSchema,
-  karma: z.number(),
-  about: HtmlStringSchema.optional(),
-  submitted: z.array(ItemIdSchema).optional(),
-});
-
-export type ItemId = z.infer<typeof ItemIdSchema>;
-export type UserId = z.infer<typeof UserIdSchema>;
-export type UnixTime = z.infer<typeof UnixTimeSchema>;
-export type HtmlString = z.infer<typeof HtmlStringSchema>;
-export type StoryListName = z.infer<typeof StoryListNameSchema>;
 export type ItemType = z.infer<typeof ItemTypeSchema>;
 export type BaseItem = z.infer<typeof BaseItemSchema>;
 export type StoryItem = z.infer<typeof StoryItemSchema>;
@@ -107,4 +86,3 @@ export type HackerNewsItem = z.infer<typeof HackerNewsItemSchema>;
 export type UpdatesItemsAndProfiles = z.infer<
   typeof UpdatesItemsAndProfilesSchema
 >;
-export type HNUser = z.infer<typeof UserSchema>;
