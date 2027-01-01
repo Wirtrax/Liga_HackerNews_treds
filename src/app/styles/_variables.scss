@@ -8,26 +8,29 @@
   --font-weight-semibold: 600; // меню, переключатели
   --font-weight-bold: 700; // заголовки, имена авторов
 
-  --font-size-sm: 13px; // даты, подписи
-  --font-size-base: 15px; // основной текст
-  --font-size-lg: 18px; // заголовок поста
-  --font-size-xl: 20px; // логотип на ПК
-  --font-size-2xl: 22px; // название в шапке телефона
+  --font-size-sm: #{rem(13)}; // даты, подписи
+  --font-size-base: #{rem(15)}; // основной текст
+  --font-size-lg: #{rem(18)}; // заголовок поста
+  --font-size-xl: #{rem(20)}; // логотип на ПК
+  --font-size-2xl: #{rem(22)}; // название в шапке телефона
   --line-height-base: 1.4;
 
   // ===== ОТСТУПЫ =====
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
+  --space-1: #{rem(4)};
+  --space-2: #{rem(8)};
+  --space-3: #{rem(12)};
+  --space-4: #{rem(16)};
+  --space-5: #{rem(20)};
+  --space-6: #{rem(24)};
+
+  //==== РАМКА ====
+  --border: #{rem(1)} solid var(--color-border);
 
   // ===== СКРУГЛЕНИЯ =====
-  --radius-sm: 8px; // кнопки
-  --radius-md: 10px; // пункты меню, тостер
-  --radius-lg: 12px; // карточки
-  --radius-xl: 14px; // выпадающий список
+  --radius-sm: #{rem(8)}; // кнопки
+  --radius-md: #{rem(10)}; // пункты меню, тостер
+  --radius-lg: #{rem(12)}; // карточки
+  --radius-xl: #{rem(14)}; // выпадающий список
   --radius-round: 50%;
 
   // ===== КОНТЕЙНЕР =====
@@ -36,12 +39,12 @@
 
   // ===== ЭЛЕМЕНТЫ =====
   --control-size: 44px; // минимальная зона нажатия
-  --icon-size-sm: 20px;
-  --icon-size-md: 22px;
-  --avatar-size-sm: 32px; // ответ на комментарий
-  --avatar-size-md: 36px; // пост, список авторов
-  --avatar-size-lg: 48px; // топ авторов
-  --avatar-size-xl: 72px; // профиль
+  --icon-size-sm: #{rem(20)};
+  --icon-size-md: #{rem(22)};
+  --avatar-size-sm: #{rem(32)}; // ответ на комментарий
+  --avatar-size-md: #{rem(36)}; // пост, список авторов
+  --avatar-size-lg: #{rem(48)}; // топ авторов
+  --avatar-size-xl: #{rem(72)}; // профиль
 
   // ===== АНИМАЦИИ =====
   --transition-duration: 0.2s; // Длительность переходов

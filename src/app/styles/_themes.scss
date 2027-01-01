@@ -29,7 +29,7 @@ $dark: (
 );
 
 @mixin theme($colors, $scheme) {
-  color-scheme: $scheme; // системные элементы: скроллбар, поля ввода
+  color-scheme: $scheme; 
 
   @each $name in map.keys($colors) {
     --color-#{$name}: #{map.get($colors, $name)};
@@ -41,7 +41,7 @@ $dark: (
   @include theme($light, light);
 }
 
-// «Как в системе»: атрибут data-theme не задан
+// Как в системе
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     @include theme($dark, dark);

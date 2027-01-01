@@ -1,0 +1,26 @@
+@use '../../../styles/' as *;
+
+.buttonUp {
+  position: fixed;
+  bottom: rem(10);
+  right: rem(10);
+  z-index: 999999;
+}
+
+.buttonUp_button {
+  background-color: var(--color-on-accent);
+  border: var(--border);
+  width: rem(40);
+  height: rem(40);
+  border-radius: 50%;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: var(--color-accent-soft);
+    transition: background-color var(--transition-duration);
+  }
+}
