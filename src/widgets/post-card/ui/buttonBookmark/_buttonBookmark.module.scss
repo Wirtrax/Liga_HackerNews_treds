@@ -1,0 +1,29 @@
+@use '../../../../shared/styles' as *;
+
+.buttonBookmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition-duration) ease,
+    color var(--transition-duration) ease;
+
+  &:hover {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  &--active {
+    color: var(--color-accent);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+}

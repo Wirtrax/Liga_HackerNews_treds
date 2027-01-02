@@ -1,0 +1,68 @@
+@use '../../styles/' as *;
+
+.userMeta {
+  display: flex;
+  align-items: center;
+  gap: rem(10);
+
+  &__avatar {
+    flex-shrink: 0;
+    border-radius: var(--radius-round);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-semibold);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  &__author {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+  }
+
+  &__date {
+    color: var(--color-text-muted);
+  }
+
+  &--size-md {
+    .userMeta__avatar {
+      width: var(--avatar-size-md);
+      height: var(--avatar-size-md);
+      font-size: var(--font-size-sm);
+    }
+    .userMeta__author {
+      font-size: var(--font-size-base);
+    }
+    .userMeta__date {
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  &--size-sm {
+    .userMeta__avatar {
+      width: var(--avatar-size-sm);
+      height: var(--avatar-size-sm);
+      font-size: var(--font-size-sm);
+    }
+    .userMeta__author {
+      font-size: var(--font-size-sm);
+    }
+    .userMeta__date {
+      font-size: rem(11);
+    }
+  }
+}

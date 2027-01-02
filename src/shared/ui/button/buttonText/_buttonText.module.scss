@@ -1,0 +1,8 @@
+.buttonText {
+  border-radius: var(--radius-sm);
+  width: 100%;
+
+  &__text {
+    color: var(--color-accent);
+  }
+}

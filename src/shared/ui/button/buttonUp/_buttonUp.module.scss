@@ -5,22 +5,27 @@
   bottom: rem(10);
   right: rem(10);
   z-index: 999999;
+
+  &__button {
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translateY(rem(20));
+    opacity: 0;
+    animation: show-after-screen 0.3s forwards;
+    animation-timeline: scroll(root);
+    animation-range: 80vh 120vh;
+
+    &:hover {
+      background-color: var(--color-accent-soft);
+      transition: background-color var(--transition-duration);
+    }
+  }
 }
 
-.buttonUp_button {
-  background-color: var(--color-on-accent);
-  border: var(--border);
-  width: rem(40);
-  height: rem(40);
-  border-radius: 50%;
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover {
-    background-color: var(--color-accent-soft);
-    transition: background-color var(--transition-duration);
+@keyframes show-after-screen {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
   }
 }

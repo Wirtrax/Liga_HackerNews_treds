@@ -1,0 +1,39 @@
+@use '../../../../shared/styles' as *;
+
+.buttonComments {
+  transition:
+    background-color var(--transition-duration) ease,
+    color var(--transition-duration) ease;
+  cursor: pointer;
+  padding: var(--space-1) rem(6);
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(6);
+    padding: var(--space-1) rem(6);
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &__empty {
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,14 @@
+@use '../../styles' as *;
+
+.button {
+  &.button--withBg {
+    background-color: var(--color-bg);
+  }
+  border: var(--border);
+  width: rem(40);
+  height: rem(40);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

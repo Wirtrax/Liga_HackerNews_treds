@@ -1,0 +1,64 @@
+@use '../../../shared/styles' as *;
+
+.post {
+  margin-bottom: var(--space-3);
+  width: 100%;
+
+  &__content {
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__title {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-base);
+    color: var(--color-text);
+    overflow-wrap: break-word;
+  }
+
+  &__sourceRow {
+    display: flex;
+    align-items: center;
+    gap: rem(6);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  &__link {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: opacity var(--transition-duration) ease;
+
+    &:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+  }
+
+  &__dot {
+    user-select: none;
+  }
+
+  &__score {
+    color: var(--color-text-muted);
+  }
+
+  &__divider {
+    border: none;
+    border-top: var(--border);
+    margin: var(--space-2) 0;
+    width: 100%;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+}

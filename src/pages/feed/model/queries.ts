@@ -1,9 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
-import { fetchItem, type HackerNewsItem } from "../../item";
-import type { StoryListName } from "../model/schemas";
-import { fetchStoryIds } from "./client";
+import { fetchItem, type HackerNewsItem } from "../../../entities/item";
+import { fetchStoryIds, type StoryListName } from "../../../entities/story";
 
-export const getStoryList = (list: StoryListName, limit: number) =>
+export const getFeedPosts = (list: StoryListName, limit: number) =>
   queryOptions({
     queryKey: ["storyList", list],
     queryFn: async ({ signal }) => {
